@@ -57,6 +57,18 @@
   .gold{color:var(--gold)}
   .terra{color:var(--terra)}
 
+  /* textos corridos justificados (manchetes e destaques mantêm o alinhamento próprio) */
+  .hero-sub,
+  .section-head .lede,
+  .song-desc,
+  .step p,
+  .about-copy p{
+    text-align:justify;
+    text-justify:inter-word;
+    -webkit-hyphens:auto;
+    hyphens:auto;
+  }
+
   .btn{
     display:inline-flex;align-items:center;gap:.6rem;min-height:3.1rem;
     padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;
