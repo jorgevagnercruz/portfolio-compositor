@@ -198,7 +198,41 @@
   .chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem}
   .chip{border:1px solid rgba(244,234,216,.32);border-radius:999px;padding:.42rem .95rem;font-size:.86rem;font-weight:500;color:rgba(244,234,216,.92)}
   .chip strong{color:var(--gold);font-weight:700}
-  .song-cta{margin-top:2rem}
+  .song-cta{margin-top:1.4rem}
+  .player{
+    display:flex;align-items:center;gap:1rem;margin-top:1.9rem;max-width:30rem;
+    background:rgba(244,234,216,.06);border:1px solid var(--line-dark);
+    border-radius:1.15rem;padding:.85rem 1.15rem .85rem .85rem;
+  }
+  .player-btn{
+    flex:none;width:3.25rem;height:3.25rem;border-radius:50%;border:0;cursor:pointer;
+    background:var(--terra);color:#fff7ea;display:flex;align-items:center;justify-content:center;
+    transition:background .25s ease,color .25s ease,transform .25s ease;
+  }
+  .player-btn:hover{background:var(--terra-dark);transform:scale(1.05)}
+  .player.playing .player-btn{background:var(--gold);color:var(--coffee)}
+  .player-btn svg{width:1.35rem;height:1.35rem;fill:currentColor}
+  .player-btn svg[hidden]{display:none}
+  .player-btn .icon-play{margin-left:.18rem}
+  .player-main{flex:1;min-width:0}
+  .player-label{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+    font-weight:600;font-size:.96rem;line-height:1.25}
+  .player-label .it{color:var(--gold);font-size:1.14em}
+  .player-time{font-weight:500;font-size:.85rem;color:rgba(244,234,216,.65);
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .player-seek{
+    -webkit-appearance:none;appearance:none;width:100%;height:1.5rem;margin:.15rem 0 0;
+    background:transparent;cursor:pointer;--val:0%;
+  }
+  .player-seek::-webkit-slider-runnable-track{height:4px;border-radius:2px;
+    background:linear-gradient(90deg,var(--gold) var(--val),rgba(244,234,216,.22) var(--val))}
+  .player-seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+    width:15px;height:15px;border-radius:50%;background:var(--cream);
+    border:2px solid var(--terra);margin-top:-5.5px}
+  .player-seek::-moz-range-track{height:4px;border-radius:2px;
+    background:linear-gradient(90deg,var(--gold) var(--val),rgba(244,234,216,.22) var(--val))}
+  .player-seek::-moz-range-thumb{width:11px;height:11px;border-radius:50%;
+    background:var(--cream);border:2px solid var(--terra)}
   .progress{margin-top:3rem;max-width:30rem}
   .progress-labels{display:flex;justify-content:space-between;font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,234,216,.45)}
   .progress-labels .on{color:var(--cream)}
@@ -392,6 +426,17 @@
           <span class="chip">Com <strong>Marcelo Vieira de Sousa</strong></span>
           <span class="chip">Guia e letra prontos</span>
         </div>
+        <div class="player" data-player>
+          <button class="player-btn" type="button" aria-label="Ouvir o refrão de Usucapião de Cama">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <div class="player-main">
+            <div class="player-label"><span>Ouvir o <span class="it">refrão</span></span><span class="player-time">0:00 / 0:45</span></div>
+            <input class="player-seek" type="range" min="0" max="1000" value="0" aria-label="Progresso do refrão de Usucapião de Cama" />
+          </div>
+          <audio preload="metadata" src="usucapiao-de-cama-refrao.mp3"></audio>
+        </div>
         <div class="song-cta">
           <a class="btn btn-solid" href="https://www.instagram.com/jwc.compositor/" target="_blank" rel="noopener">Pedir o refrão no direct <span aria-hidden="true">→</span></a>
         </div>
@@ -416,6 +461,17 @@
           <span class="chip">Composição <strong>solo</strong></span>
           <span class="chip">Guia e letra prontos</span>
         </div>
+        <div class="player" data-player>
+          <button class="player-btn" type="button" aria-label="Ouvir o refrão de Meu Roteiro de Recaídas">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <div class="player-main">
+            <div class="player-label"><span>Ouvir o <span class="it">refrão</span></span><span class="player-time">0:00 / 0:33</span></div>
+            <input class="player-seek" type="range" min="0" max="1000" value="0" aria-label="Progresso do refrão de Meu Roteiro de Recaídas" />
+          </div>
+          <audio preload="metadata" src="meu-roteiro-de-recaidas-refrao.mp3"></audio>
+        </div>
         <div class="song-cta">
           <a class="btn btn-solid" href="https://www.instagram.com/jwc.compositor/" target="_blank" rel="noopener">Pedir o refrão no direct <span aria-hidden="true">→</span></a>
         </div>
@@ -439,6 +495,17 @@
           <span class="chip">Bem-humorada</span>
           <span class="chip">Com <strong>Marcelo Vieira de Sousa</strong></span>
           <span class="chip">Guia e letra prontos</span>
+        </div>
+        <div class="player" data-player>
+          <button class="player-btn" type="button" aria-label="Ouvir o refrão de Última Vez Todo Dia">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <div class="player-main">
+            <div class="player-label"><span>Ouvir o <span class="it">refrão</span></span><span class="player-time">0:00 / 0:36</span></div>
+            <input class="player-seek" type="range" min="0" max="1000" value="0" aria-label="Progresso do refrão de Última Vez Todo Dia" />
+          </div>
+          <audio preload="metadata" src="ultima-vez-todo-dia-refrao.mp3"></audio>
         </div>
         <div class="song-cta">
           <a class="btn btn-solid" href="https://www.instagram.com/jwc.compositor/" target="_blank" rel="noopener">Pedir o refrão no direct <span aria-hidden="true">→</span></a>
@@ -564,6 +631,70 @@
     }, {threshold: 0.01, rootMargin: "0px 0px 12% 0px"});
     targets.forEach(function(el){ io.observe(el); });
   }
+
+  /* Chorus players: one at a time, seekable progress */
+  function fmtTime(s){
+    if(!isFinite(s) || s < 0){ s = 0; }
+    var m = Math.floor(s / 60), r = Math.floor(s % 60);
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
+  var players = Array.prototype.slice.call(document.querySelectorAll("[data-player]"));
+  players.forEach(function(player){
+    var audio = player.querySelector("audio");
+    var btn = player.querySelector(".player-btn");
+    var iconPlay = player.querySelector(".icon-play");
+    var iconPause = player.querySelector(".icon-pause");
+    var seek = player.querySelector(".player-seek");
+    var time = player.querySelector(".player-time");
+    var label = btn.getAttribute("aria-label");
+    var scrubbing = false;
+
+    function render(){
+      var dur = audio.duration || 0;
+      var pct = dur ? (audio.currentTime / dur) * 100 : 0;
+      if(!scrubbing){ seek.value = Math.round(pct * 10); }
+      seek.style.setProperty("--val", pct + "%");
+      time.textContent = fmtTime(audio.currentTime) + " / " + fmtTime(dur);
+    }
+    function setPlayingUI(playing){
+      player.classList.toggle("playing", playing);
+      iconPlay.hidden = playing;
+      iconPause.hidden = !playing;
+      btn.setAttribute("aria-label", playing ? label.replace("Ouvir", "Pausar") : label);
+    }
+
+    btn.addEventListener("click", function(){
+      if(audio.paused){
+        players.forEach(function(other){
+          if(other !== player){
+            var otherAudio = other.querySelector("audio");
+            if(!otherAudio.paused){ otherAudio.pause(); }
+          }
+        });
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    });
+    audio.addEventListener("play", function(){ setPlayingUI(true); });
+    audio.addEventListener("pause", function(){ setPlayingUI(false); });
+    audio.addEventListener("ended", function(){
+      setPlayingUI(false);
+      audio.currentTime = 0;
+      render();
+    });
+    audio.addEventListener("loadedmetadata", render);
+    audio.addEventListener("timeupdate", render);
+    seek.addEventListener("pointerdown", function(){ scrubbing = true; });
+    seek.addEventListener("pointerup", function(){ scrubbing = false; });
+    seek.addEventListener("input", function(){
+      if(audio.duration){
+        audio.currentTime = (seek.value / 1000) * audio.duration;
+        seek.style.setProperty("--val", (seek.value / 10) + "%");
+        time.textContent = fmtTime(audio.currentTime) + " / " + fmtTime(audio.duration);
+      }
+    });
+  });
 
   /* Copy the Instagram handle */
   var btn = document.getElementById("copyBtn");
